@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- Display Area (50%) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/displayContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/display_bg"
+        android:elevation="4dp"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/buttonContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_weight="1">
+
+        <ImageButton
+            android:id="@+id/btnClearHistory"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Clear History"
+            android:src="@android:drawable/ic_menu_delete"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_secondary" />
+
+        <ScrollView
+            android:id="@+id/historyScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:fadeScrollbars="false"
+            android:scrollbarStyle="insideOverlay"
+            android:fillViewport="true"
+            app:layout_constraintBottom_toTopOf="@+id/tvFormula"
+            app:layout_constraintTop_toBottomOf="@id/btnClearHistory">
+
+            <TextView
+                android:id="@+id/tvHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="top|end"
+                android:textColor="@color/text_secondary"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                tools:text="10 + 10 = 20\n20 * 2 = 40" />
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/tvFormula"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toTopOf="@+id/tvDisplay"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="125 + 50" />
+
+        <TextView
+            android:id="@+id/tvDisplay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/digit_0"
+            android:textColor="@color/black"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="175" />
+
+        <ImageButton
+            android:id="@+id/btnExpand"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/expand_history"
+            android:scaleType="centerInside"
+            android:src="@android:drawable/ic_menu_revert"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:tint="@color/button_operator" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Button Area (50%) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/buttonContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/displayContainer"
+        app:layout_constraintVertical_weight="1">
+
+        <androidx.constraintlayout.helper.widget.Flow
+            android:id="@+id/buttonFlow"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="8dp"
+            app:constraint_referenced_ids="btnC,btnDel,btnPercent,btnDivide,btn7,btn8,btn9,btnMultiply,btn4,btn5,btn6,btnMinus,btn1,btn2,btn3,btnPlus"
+            app:flow_horizontalGap="8dp"
+            app:flow_maxElementsWrap="4"
+            app:flow_verticalGap="8dp"
+            app:flow_wrapMode="aligned"
+            app:layout_constraintBottom_toTopOf="@+id/btn0"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="4" />
+
+        <Button android:id="@+id/btnC" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_clear" />
+        <Button android:id="@+id/btnDel" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_delete" />
+        <Button android:id="@+id/btnPercent" style="@style/CalcButton.Function" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_percent" />
+        <Button android:id="@+id/btnDivide" style="@style/CalcButton.Operator" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_divide" />
+
+        <Button android:id="@+id/btn7" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_7" />
+        <Button android:id="@+id/btn8" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_8" />
+        <Button android:id="@+id/btn9" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_9" />
+        <Button android:id="@+id/btnMultiply" style="@style/CalcButton.Operator" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_multiply" />
+
+        <Button android:id="@+id/btn4" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_4" />
+        <Button android:id="@+id/btn5" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_5" />
+        <Button android:id="@+id/btn6" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_6" />
+        <Button android:id="@+id/btnMinus" style="@style/CalcButton.Operator" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_minus" />
+
+        <Button android:id="@+id/btn1" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_1" />
+        <Button android:id="@+id/btn2" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_2" />
+        <Button android:id="@+id/btn3" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_3" />
+        <Button android:id="@+id/btnPlus" style="@style/CalcButton.Operator" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_plus" />
+
+        <!-- Bottom Row Chain (Last Row) -->
+        <Button android:id="@+id/btn0" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/digit_0"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btnDot"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buttonFlow"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button android:id="@+id/btnDot" style="@style/CalcButton.Number" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_decimal"
+            android:layout_marginStart="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btnEqual"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/btn0"
+            app:layout_constraintTop_toTopOf="@+id/btn0" />
+
+        <Button android:id="@+id/btnEqual" style="@style/CalcButton.Operator" android:layout_width="0dp" android:layout_height="0dp" android:text="@string/op_equal"
+            android:layout_marginStart="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="2"
+            app:layout_constraintStart_toEndOf="@id/btnDot"
+            app:layout_constraintTop_toTopOf="@+id/btn0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
